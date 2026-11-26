@@ -31,12 +31,21 @@ class Ledger {
 
   addWallet(caller, walletId, allowance = 100, label = "") {
     // PROBLEM 1
+    /*
+    
+    */
+    if(!caller || caller !== this.admin){
+      throw new Error("Unauthorized: Admin Only");
+    }
+    if(typeof walletId !== 'string' || walletId.trim() === ""){
+      throw new Error('Wallet id required')
+    }
     wallets.push({
-      id: walletId,
+      id: walletId.trim(),
       allowance,
-      label: label || walletId,
+      label: label || walletId.trim(),
     });
-    console.log("added " + walletId + " by " + caller);
+    console.log("added " + walletId.trim() + " by " + caller);
     return true;
   }
 

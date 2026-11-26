@@ -15,9 +15,17 @@ function handle(action, payload) {
   payload = payload || {};
 
   if (action === "add") {
-    const caller = payload.caller || "ops";
-    // PROBLEM 1
-    return ledger.addWallet(caller, payload.wallet, toNumber(payload.allowance ?? 100), payload.label || "");
+    try{
+      // PROBLEM 1
+      /*
+        Removed the || "ops" default so the missing caller is rejected
+        Admin check moved to the ledger
+        Empty and non-string wallet ids are rejected
+      */
+      return ledger.addWallet(payload.caller, payload.wallet, toNumber(payload.allowance ?? 100), payload.label || "");
+    } catch (error) {
+      return { ok:false, error: String(error)}
+    }
   }
 
   if (action === "deposit") {
